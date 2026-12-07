@@ -1,0 +1,17 @@
+{
+  "name": "codex-sessions",
+  "displayName": "Codex 分区会话",
+  "version": "1.0.0",
+  "description": "在侧边面板提供 Codex 风格的「分区 (Section) → 项目/专题夹 (Project) → 会话 (Session)」三级树归类管理与一键切换。",
+  "author": {
+    "name": "yurenziraozhi",
+    "url": "https://github.com/yurenziraozhi"
+  },
+  "repository": "https://github.com/yurenziraozhi/codex-session",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Codex 分区面板查看我的项目和会话",
+    "帮我把现有的项目和历史对话按论文与工程划分到不同分区",
+    "在指定项目分区下新建一个任务对话"
+  ]
+}

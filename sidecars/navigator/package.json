@@ -1,0 +1,6 @@
+{
+  "name": "codex_sessions_navigator",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Codex-style Section -> Project -> Session navigator sidecar for Antigravity"
+}

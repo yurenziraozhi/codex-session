@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex 分区会话</title>
+  <script src="/preload.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Toolbar -->
+    <header class="topbar">
+      <div class="search-wrap">
+        <svg class="icon search-icon" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.3" />
+          <path d="M10.3 10.3L13.6 13.6" />
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="搜索分区、项目或会话…"
+          autocomplete="off"
+        />
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-toggle-archived" type="button" class="icon-btn" title="显示/隐藏已归档会话">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="3" rx="1" />
+            <path d="M3 6v6.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V6" />
+            <path d="M6.5 9h3" />
+          </svg>
+        </button>
+        <button id="btn-add-section" type="button" class="pill-btn" title="新建顶层分区（如：论文、实习、个人）">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 3.2v9.6M3.2 8h9.6" />
+          </svg>
+          <span>分区</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Banner (only shown when warning/offline) -->
+    <div id="status-banner" class="status-banner hidden"></div>
+
+    <!-- Main 3-Level Codex Tree -->
+    <main id="tree-root" class="tree-root" aria-label="分区与会话列表">
+      <div class="loading-state">正在加载项目与会话…</div>
+    </main>
+
+    <!-- Bottom Footer Hint -->
+    <footer class="footer-bar">
+      <span id="footer-stats" class="footer-stats">准备就绪</span>
+      <button id="btn-refresh" type="button" class="ghost-link" title="立即刷新">刷新</button>
+    </footer>
+  </div>
+
+  <!-- Floating Context Menu -->
+  <div id="ctx-menu" class="ctx-menu hidden" role="menu"></div>
+
+  <!-- In-DOM Modal (replaces window.prompt / window.confirm for iframe compatibility) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">编辑</h3>
+        <button id="modal-close" type="button" class="icon-btn sm" aria-label="关闭">
+          <svg class="icon" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+        </button>
+      </div>
+      <form id="modal-form" class="modal-body">
+        <div id="modal-desc" class="modal-desc hidden"></div>
+        <div id="modal-fields" class="modal-fields"></div>
+        <div class="modal-footer">
+          <button id="modal-cancel" type="button" class="btn secondary">取消</button>
+          <button id="modal-submit" type="submit" class="btn primary">确定</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
